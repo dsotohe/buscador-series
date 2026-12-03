@@ -22,8 +22,7 @@ class SeriesSearcher:
         if pattern:
             self.pattern = pattern
         else:
-            # Patrón por defecto: N + 3 letras + guion + 5 dígitos (ej: NABC-12345)
-            self.pattern = r"\bN[a-zA-Z]{3}-\d{5}\b"
+            self.pattern = self.obtener_patron_por_defecto()
 
     def buscar_txt(self, directorio: str) -> List[str]:
         """
@@ -114,4 +113,19 @@ class SeriesSearcher:
         Returns:
             Patrón regex como string.
         """
-        return cls(pattern=None).pattern
+        import json
+        from pathlib import Path
+
+        config_path = (
+            Path(__file__).resolve().parent.parent.parent / "config" / "patterns.json"
+        )
+        if config_path.exists():
+            try:
+                with open(config_path, "r", encoding="utf-8") as f:
+                    config = json.load(f)
+                return config["series_pattern"]["pattern"]
+            except (json.JSONDecodeError, KeyError, OSError):
+                pass
+
+        # Patrón por defecto: N + 3 letras + guion + 5 dígitos (ej: NABC-12345)
+        return r"\bN[a-zA-Z]{3}-\d{5}\b"

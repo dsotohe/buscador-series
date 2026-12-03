@@ -6,13 +6,17 @@ help:
 	@echo "  make run        - Ejecutar el buscador"
 	@echo "  make test       - Ejecutar tests unitarios"
 	@echo "  make clean      - Limpiar archivos temporales"
-	@echo "  help            - Muestra esta ayuda"
+	@echo "  make install    - Instalar dependencias"
+	@echo "  make help       - Muestra esta ayuda"
 
 run:
 	python src/main.py
 
 test:
 	python -m pytest tests/ -v || python -m unittest tests/core/test_searcher.py
+
+install:
+	pip install -r requirements.txt
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null
