@@ -4,7 +4,6 @@ Tests unitarios para el modulo SeriesSearcher.
 
 import unittest
 from pathlib import Path
-from io import StringIO
 import sys
 import tempfile
 
@@ -84,6 +83,27 @@ class TestSeriesSearcher(unittest.TestCase):
         self.assertIn("(orden.txt)", archivos_series)
         self.assertIn("(factura.txt)", archivos_series)
 
+    def test_buscar_txt_subcarpetas(self):
+        """Prueba buscar archivos txt en subcarpetas dentro del directorio."""
+        # Crear estructura con subcarpetas
+        subcarpeta1 = self.test_dir / "facturas"
+        subcarpeta2 = self.test_dir / "ordenes" / "2024"
+        subcarpeta1.mkdir()
+        subcarpeta2.mkdir(parents=True)
+
+        (self.test_dir / "documento.txt").write_text("NABC-10001 sin subcarpeta")
+        (subcarpeta1 / "factura001.txt").write_text("NXYZ-10002 con subcarpeta")
+        (subcarpeta2 / "orden_2024.txt").write_text("NABC-10003 profunda")
+
+        archivos = self.buscador.buscar_txt(str(self.test_dir))
+
+        # Deben encontrarse 3 archivos en total
+        self.assertEqual(len(archivos), 3)
+        archivos_lower = [f.lower() for f in archivos]
+        self.assertIn("documento.txt", archivos_lower)
+        self.assertIn("facturas/factura001.txt", archivos_lower)
+        self.assertIn("ordenes/2024/orden_2024.txt", archivos_lower)
+
     def test_obtener_patron_por_defecto(self):
         """Prueba obtener el patrón por defecto."""
         patron = SeriesSearcher.obtener_patron_por_defecto()
@@ -100,6 +120,22 @@ class TestSeriesSearcher(unittest.TestCase):
         contenido_invalido = "ABC-123"  # Sin la letra inicial N
         resultado_invalido = self.buscador.buscar_series(contenido_invalido)
         self.assertEqual(len(resultado_invalido), 0)
+
+
+    def test_buscar_completo_subcarpetas(self):
+        """Prueba que buscar() lee archivos dentro de subcarpetas."""
+        sub = self.test_dir / "facturas"
+        sub.mkdir()
+        (sub / "interno.txt").write_text("NABC-11111")
+
+        resultados, _ = self.buscador.buscar(str(self.test_dir))
+
+        self.assertEqual(resultados, [("facturas/interno.txt", "NABC-11111")])
+
+    def test_patron_limites_de_palabra(self):
+        """Prueba que el patrón no coincide dentro de textos más largos."""
+        contenido = "XNABC-12345 NABC-123456"
+        self.assertEqual(self.buscador.buscar_series(contenido), [])
 
 
 if __name__ == '__main__':

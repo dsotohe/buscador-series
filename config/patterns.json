@@ -1,9 +1,8 @@
 {
   "series_pattern": {
-    "description": " Patrón de números de serie en formato N-XXXXX",
-    "pattern": "N[a-zA-Z]{3}-\\d{5}",
+    "description": "Patrón de números de serie en formato N + 3 letras + guion + 5 dígitos",
+    "pattern": "\\bN[a-zA-Z]{3}-\\d{5}\\b",
     "example": "NABC-12345",
-    "description_es": " Datos ejemplo:",
-    "regex_documentation": " N = 1 carácter alfanumérico\\n [A-Za-z]{3} = 3 letras\\n - = guion\\n \\d{5} = 5 dígitos"
+    "regex_documentation": "\\b = límite de palabra\\n N = letra N literal\\n [A-Za-z]{3} = 3 letras\\n - = guion\\n \\d{5} = 5 dígitos\\n \\b = límite de palabra"
   }
 }
