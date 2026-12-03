@@ -101,6 +101,8 @@ class SeriesSearcher:
             print(f"✓ Búsqueda completada en {duracion} segundos")
             return resultados, duracion
 
+        except FileNotFoundError:
+            raise
         except Exception as e:
             print(f"✗ Error en la búsqueda: {e}")
             return [], 0.0

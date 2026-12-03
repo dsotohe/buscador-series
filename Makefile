@@ -13,7 +13,7 @@ run:
 	python src/main.py
 
 test:
-	python -m pytest tests/ -v || python -m unittest tests/core/test_searcher.py
+	python -m unittest tests.core.test_searcher
 
 install:
 	pip install -r requirements.txt

@@ -30,7 +30,11 @@ def main():
 
     # Ejecutar búsqueda
     print("\n🔍 Buscando archivos y números de serie...")
-    resultados, duracion = searcher.buscar(ruta)
+    try:
+        resultados, duracion = searcher.buscar(ruta)
+    except FileNotFoundError as e:
+        print(f"\n✗ {e}")
+        return
 
     if resultados:
         presenter.mostrar(resultados, duracion=duracion)

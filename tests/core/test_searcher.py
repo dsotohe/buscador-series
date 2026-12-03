@@ -137,6 +137,27 @@ class TestSeriesSearcher(unittest.TestCase):
         contenido = "XNABC-12345 NABC-123456"
         self.assertEqual(self.buscador.buscar_series(contenido), [])
 
+    def test_usar_patron_desde_json(self):
+        """Prueba que el patrón se lee de config/patterns.json."""
+        import json
+        from pathlib import Path
+
+        project_root = Path(__file__).resolve().parent.parent.parent
+        config_path = project_root / "config" / "patterns.json"
+
+        self.assertTrue(config_path.exists())
+
+        with open(config_path, "r", encoding="utf-8") as f:
+            config = json.load(f)
+        patron_esperado = config["series_pattern"]["pattern"]
+
+        buscador = SeriesSearcher()
+        self.assertEqual(buscador.pattern, patron_esperado)
+
+        # Debe coincidir con el patrón del JSON
+        resultado = buscador.buscar_series("NABC-12345 válido")
+        self.assertEqual(resultado, ["NABC-12345"])
+
 
 if __name__ == '__main__':
     unittest.main()
