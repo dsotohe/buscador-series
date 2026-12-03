@@ -7,4 +7,3 @@
     "regex_documentation": " N = 1 carácter alfanumérico\\n [A-Za-z]{3} = 3 letras\\n - = guion\\n \\d{5} = 5 dígitos"
   }
 }
-EOF

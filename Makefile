@@ -19,4 +19,3 @@ clean:
 	find . -type f -name "*.pyc" -delete 2>/dev/null
 	find . -type d -name "*.egg-info" -exec rm -rf {} + 2>/dev/null
 	@echo "Limpieza completada"
-EOF

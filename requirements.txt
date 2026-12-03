@@ -1,3 +1,2 @@
 # Dependencias del Buscador de Números de Serie
 # No requiere librerías externas
-EOF

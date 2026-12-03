@@ -9,8 +9,8 @@ import sys
 import tempfile
 
 # Añadir src al path
-project_root = Path(__file__).parent.parent.parent.parent
-sys.path.insert(0, str(project_root))
+project_root = Path(__file__).parent.parent.parent
+sys.path.insert(0, str(project_root / "src"))
 
 from core.searcher import SeriesSearcher
 
@@ -62,7 +62,7 @@ class TestSeriesSearcher(unittest.TestCase):
 
         self.assertEqual(len(resultado), 3)
 
-    def test_buscar_series_cero'](self):
+    def test_buscar_series_cero(self):
         """Prueba cuando no hay números de serie."""
         contenido = "Sin números de serie aquí"
         resultado = self.buscador.buscar_series(contenido)
@@ -77,7 +77,7 @@ class TestSeriesSearcher(unittest.TestCase):
         )
         (self.test_dir / "factura.txt").write_text("NABC-10003 aquí")
 
-        resultados = self.buscador.buscar(str(self.test_dir))
+        resultados, _ = self.buscador.buscar(str(self.test_dir))
 
         self.assertEqual(len(resultados), 3)
         archivos_series = [f"({r[0]})" for r in resultados]
@@ -104,4 +104,3 @@ class TestSeriesSearcher(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
-EOF

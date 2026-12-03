@@ -23,8 +23,8 @@ class SeriesSearcher:
         if pattern:
             self.pattern = pattern
         else:
-            # Patrón por defecto: N-XXXXX (ej: NABC-12345)
-            self.pattern = r"N[a-zA-Z]{3}-\d{5}"
+            # Patrón por defecto: N-XXXXX con límites de palabra (ej: NABC-12345)
+            self.pattern = r"\bN[a-zA-Z]{3}-\d{5}\b"
 
     def buscar_txt(self, directorio: str) -> List[str]:
         """
@@ -41,14 +41,12 @@ class SeriesSearcher:
             if not directorio_path.exists():
                 raise FileNotFoundError(f"La ruta '{directorio}' no existe")
 
-            archivos = [f.name for f in directorio_path.iterdir()
-                       if f.is_file() and f.suffix == '.txt']
+            archivos = [f.name for f in directorio_path.rglob('*')
+                       if f.is_file() and f.suffix.lower() == '.txt']
 
             return archivos
         except PermissionError as e:
             raise PermissionError(f"Error de permisos: {e}")
-        except Exception as e:
-            raise Exception(f"Error al listar archivos: {e}")
 
     def buscar_series(self, contenido: str) -> List[str]:
         """
@@ -75,9 +73,10 @@ class SeriesSearcher:
         Returns:
             Lista de tuplas (archivo, numero_serie).
         """
-        if not ruta:
+        if not ruta or not ruta.strip():
             raise ValueError("La ruta no puede estar vacía")
 
+        ruta = ruta.strip()
         inicio = time.time()
         try:
             archivos = self.buscar_txt(ruta)
@@ -99,11 +98,11 @@ class SeriesSearcher:
             fin = time.time()
             duracion = self._calcular_duracion(inicio, fin)
             print(f"✓ Búsqueda completada en {duracion} segundos")
-            return resultados
+            return resultados, duracion
 
         except Exception as e:
             print(f"✗ Error en la búsqueda: {e}")
-            return []
+            return [], 0.0
 
     @staticmethod
     def _calcular_duracion(inicio: float, fin: float) -> int:

@@ -6,13 +6,6 @@ Usage:
     python src/main.py
 """
 
-import sys
-from pathlib import Path
-
-# Añadir src al path para importar los módulos
-project_root = Path(__file__).parent.parent
-sys.path.insert(0, str(project_root))
-
 from core.searcher import SeriesSearcher
 from ui.presenter import ResultsPresenter
 
@@ -30,14 +23,17 @@ def main():
     # Obtener ruta del usuario
     ruta = input("Ingrese la ruta donde buscar archivos .txt: ").strip()
 
+    # Validar ruta no vacía
+    if not ruta:
+        print("\n⚠ La ruta no puede estar vacía.")
+        return
+
     # Ejecutar búsqueda
     print("\n🔍 Buscando archivos y números de serie...")
-    resultados = searcher.buscar(ruta)
+    resultados, duracion = searcher.buscar(ruta)
 
     if resultados:
-        # Calcular duración aproximada desde la búsqueda
-        presentador_resultados = [(a, s) for a, s in resultados]
-        presenter.mostrar(presentador_resultados, duracion=1)
+        presenter.mostrar(resultados, duracion=duracion)
     else:
         print("\n⚠ No se encontraron archivos de texto o números de serie.")
 
