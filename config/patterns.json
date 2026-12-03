@@ -1,0 +1,10 @@
+{
+  "series_pattern": {
+    "description": " Patrón de números de serie en formato N-XXXXX",
+    "pattern": "N[a-zA-Z]{3}-\\d{5}",
+    "example": "NABC-12345",
+    "description_es": " Datos ejemplo:",
+    "regex_documentation": " N = 1 carácter alfanumérico\\n [A-Za-z]{3} = 3 letras\\n - = guion\\n \\d{5} = 5 dígitos"
+  }
+}
+EOF
